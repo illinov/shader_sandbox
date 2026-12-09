@@ -1,0 +1,15 @@
+[package]
+name = "shader_sandbox"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# file_watcher = recarga el shader en vivo al guardar el .wesl
+bevy = { version = "0.20", features = ["file_watcher"] }
+
+# Compilación más rápida en desarrollo sin perder rendimiento en Bevy
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
